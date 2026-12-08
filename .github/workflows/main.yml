@@ -13,9 +13,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Ekstrak StickBlade.zip
-        run: |
-          unzip -q StickBlade.zip
-          ls -la StickBlade
+        run: unzip -q StickBlade.zip
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -30,7 +28,21 @@ jobs:
 
       - name: Build debug APK
         working-directory: StickBlade
-        run: gradle assembleDebug --stacktrace
+        run: |
+          set +e
+          gradle assembleDebug --console=plain --warning-mode=none > build.log 2>&1
+          code=$?
+          {
+            echo "## Ringkasan error build"
+            echo '```'
+            grep -E "^e: |error:|What went wrong|Execution failed|FAILED|Could not|Unresolved|not found" -A2 build.log | head -80
+            echo '```'
+            echo "## 40 baris terakhir log"
+            echo '```'
+            tail -40 build.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $code
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
