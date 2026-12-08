@@ -15,6 +15,9 @@ jobs:
       - name: Ekstrak StickBlade.zip
         run: unzip -q StickBlade.zip
 
+      - name: Tambal bug setState
+        run: sed -i 's/setState(/changeState(/g' StickBlade/app/src/main/java/com/stickblade/Game.kt
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
