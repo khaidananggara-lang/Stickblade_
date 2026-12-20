@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Versi rilis (contoh 1.0)"
+        description: "Versi rilis (contoh 1.0.2)"
         required: true
-        default: "1.0"
+        default: "1.0.2"
 
 permissions:
   contents: write
